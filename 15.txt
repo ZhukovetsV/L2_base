@@ -1,0 +1,35 @@
+function howManyTimes(time1, time2) {
+    const start = new Date(time1);
+    const end = new Date(time2);
+    
+    let totalStrikeSeconds = 0;
+    let current = new Date(start);
+    
+    while (current < end) {
+        const hours = current.getHours();
+        const minutes = current.getMinutes();
+        const seconds = current.getSeconds();
+        
+        const hour12 = hours % 12 || 12;
+        
+        if (minutes === 0 && seconds === 0) {
+            const strikeEnd = new Date(current);
+            strikeEnd.setSeconds(strikeEnd.getSeconds() + hour12);
+            
+            const strikeSecondsInRange = Math.min(strikeEnd - current, end - current) / 1000;
+            totalStrikeSeconds += Math.max(0, strikeSecondsInRange);
+        }
+        else if (minutes === 30 && seconds === 0) {
+            const strikeEnd = new Date(current);
+            strikeEnd.setSeconds(strikeEnd.getSeconds() + 1);
+            
+            if (strikeEnd > current && current < end) {
+                totalStrikeSeconds += 1;
+            }
+        }
+        
+        current.setSeconds(current.getSeconds() + 1);
+    }
+    
+    return totalStrikeSeconds;
+}

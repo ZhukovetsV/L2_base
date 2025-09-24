@@ -1,0 +1,8 @@
+function longest(arr, n) {
+  return arr
+    .map((str, i) => ({ str, length: str.length, index: i }))
+    .sort((a, b) => {
+      if (b.length !== a.length) return b.length - a.length;
+      return a.index - b.index;
+    })[n - 1].str;
+}
